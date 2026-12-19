@@ -1,4 +1,4 @@
-from flask import Flask, app, jsonify
+from flask import Flask, jsonify
 from app.extensions import db, migrate, jwt
 from app.config.settings import Config
 
