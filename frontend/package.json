@@ -1,0 +1,29 @@
+{
+  "name": "instock-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Smart Multi-Warehouse Inventory Redistribution System - Enterprise Operations Frontend",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:domain": "node scripts/verify-domain.mjs",
+    "test:integration": "node scripts/verify-api-contracts.mjs"
+  },
+  "dependencies": {
+    "axios": "^1.8.4",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0",
+    "recharts": "^2.15.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.6",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.6",
+    "vite": "^6.3.5"
+  }
+}

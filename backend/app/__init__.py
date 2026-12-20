@@ -1,4 +1,5 @@
 from flask import Flask, jsonify
+from flask_cors import CORS
 from app.extensions import db, migrate, jwt
 from app.config.settings import Config
 
@@ -9,6 +10,13 @@ def create_app():
     # Load application configuration
     app.config.from_object(Config)
     Config.validate()
+
+    # Enable CORS for configured frontend origins
+    CORS(
+        app,
+        resources={r"/api/*": {"origins": Config.CORS_ORIGINS}},
+        supports_credentials=False
+    )
 
     # Initialize extensions
     db.init_app(app)
