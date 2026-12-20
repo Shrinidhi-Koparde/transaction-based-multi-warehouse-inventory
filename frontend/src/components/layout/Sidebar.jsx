@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Layers, X } from 'lucide-react';
 import { NAV_GROUPS } from '../../config/navigation';
 import { useAuth } from '../../context/AuthContext';
@@ -16,8 +16,8 @@ export function Sidebar({ mobileOpen, onClose }) {
     <div className="flex flex-col h-full bg-[#0B192C] text-slate-300 select-none">
       {/* Brand */}
       <div className="flex items-center justify-between h-16 px-5 border-b border-white/10 shrink-0">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="h-8 w-8 rounded-lg bg-teal-500/20 border border-teal-400/30 flex items-center justify-center shrink-0">
+        <Link to="/" onClick={onClose} className="flex items-center gap-2.5 min-w-0 group">
+          <div className="h-8 w-8 rounded-lg bg-teal-500/20 border border-teal-400/30 flex items-center justify-center shrink-0 group-hover:bg-teal-500/30 transition-colors">
             <Layers className="h-4.5 w-4.5 text-teal-400" />
           </div>
           <div className="min-w-0">
@@ -28,7 +28,7 @@ export function Sidebar({ mobileOpen, onClose }) {
               Redistribution Ops
             </p>
           </div>
-        </div>
+        </Link>
         <button
           type="button"
           onClick={onClose}

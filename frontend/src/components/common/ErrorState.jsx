@@ -6,8 +6,8 @@ export function ErrorState({ error, onRetry, title }) {
   const Icon = isPending ? PlugZap : AlertTriangle;
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-rose-200 bg-rose-50/60 py-10 px-6 text-center">
-      <div className="h-11 w-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-rose-200 bg-rose-50/60 py-10 px-6 text-center">
+      <div className="h-12 w-12 rounded-2xl bg-rose-100 border border-rose-200/70 text-rose-600 flex items-center justify-center mb-3.5">
         <Icon className="h-5 w-5" />
       </div>
       <h3 className="text-sm font-semibold text-slate-900">
