@@ -94,3 +94,30 @@ For executable model definitions, see `backend/app/models/`. For migration histo
 ## Data baseline note
 
 The imported pilot inventory is an opening-balance baseline. A `NO_LEDGER` reconciliation status means there is no corresponding ledger snapshot yet; it must not be silently represented as a ledger-matched balance.
+
+## Identity Columns and Sequences
+
+The MWRS schema contains 16 identity columns across its base tables. PostgreSQL backs identity columns with associated sequences that generate values for new rows.
+
+The catalog inspection confirmed:
+
+- All 16 identity columns have corresponding sequences in the `mwrs` schema.
+- Each sequence is owned by PostgreSQL and linked to its corresponding table identity column.
+- The inspected sequences use an increment of 1.
+- The inspected sequences start at 1.
+- Sequence cycling is disabled.
+
+### Operational considerations
+
+- Identity values are database-generated identifiers, not business identifiers.
+- Applications should normally omit identity values when inserting new records.
+- Do not manually reset or advance sequences without checking the associated table data.
+- After bulk imports that explicitly supply identity values, verify that the associated sequence remains ahead of the stored identifiers.
+- Sequence gaps are normal and do not necessarily indicate missing or deleted records.
+- Sequence state changes are not a transactional record count and should not be used to infer the number of committed rows.
+
+### Verification
+
+Inspect identity columns and their associated sequences through PostgreSQL catalog metadata. Compare the results with the live schema and migration history before making sequence changes.
+
+The live PostgreSQL catalog remains authoritative for exact sequence names, ownership, current state, and identity configuration.
