@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 from datetime import datetime, timezone
@@ -8,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from run import app
 from app.extensions import db
 from sqlalchemy import text
+from sqlalchemy.engine import make_url
 
 from app.services.approval_service import approve_transfer
 from app.services.workflow_service import (
@@ -24,6 +26,25 @@ QUANTITY = Decimal("67.000")
 
 
 def main():
+    if os.getenv("E3_ALLOW_MUTATIONS") != "1":
+        raise SystemExit(
+            "E3 integration test blocked: explicit mutation opt-in is required."
+        )
+
+    database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        raise SystemExit("E3 integration test blocked: DATABASE_URL is not set.")
+
+    try:
+        database_name = make_url(database_url).database or ""
+    except Exception:
+        raise SystemExit("E3 integration test blocked: DATABASE_URL is invalid.")
+
+    if "test" not in database_name.lower():
+        raise SystemExit(
+            "E3 integration test blocked: DATABASE_URL must target a "
+            "dedicated database whose name contains 'test'."
+        )
     with app.app_context():
 
         print("\n========== E3 TRANSACTION INTEGRATION TEST ==========\n")
