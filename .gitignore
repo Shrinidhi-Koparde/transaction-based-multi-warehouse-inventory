@@ -43,3 +43,6 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+# Local database backups and imported source-data archives
+backend/backups/
+backend/data_import_archive/
