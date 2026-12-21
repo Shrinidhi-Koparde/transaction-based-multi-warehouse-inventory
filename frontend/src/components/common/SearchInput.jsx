@@ -9,7 +9,7 @@ export function SearchInput({ value, onChange, placeholder = 'Search...', classN
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-8 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20 transition-colors"
+        className="w-full rounded-lg border border-[#E2E8F0] bg-white pl-9 pr-8 py-2 text-sm text-[#172B4D] placeholder:text-[#64748B]/70 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/20 transition-colors"
       />
       {value && (
         <button

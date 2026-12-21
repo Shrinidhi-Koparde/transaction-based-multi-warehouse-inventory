@@ -97,14 +97,14 @@ export default function Inventory() {
         description="Track on-hand, reserved, available, protected, and transferable stock with safe DOI calculations."
         actions={
           <>
-            <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5">
+            <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                   viewMode === 'table'
-                    ? 'bg-[#0B192C] text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#0D9488] text-white shadow-xs'
+                    : 'text-[#64748B] hover:text-[#172B4D]'
                 }`}
               >
                 <List className="h-3.5 w-3.5" />
@@ -115,8 +115,8 @@ export default function Inventory() {
                 onClick={() => setViewMode('matrix')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                   viewMode === 'matrix'
-                    ? 'bg-[#0B192C] text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#0D9488] text-white shadow-xs'
+                    : 'text-[#64748B] hover:text-[#172B4D]'
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />

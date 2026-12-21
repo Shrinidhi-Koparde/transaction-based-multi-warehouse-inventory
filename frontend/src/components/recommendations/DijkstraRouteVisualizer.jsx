@@ -41,12 +41,12 @@ export function DijkstraRouteVisualizer({ route }) {
           return (
             <div key={`${node.id}-${idx}`} className="flex items-center gap-1.5">
               <div
-                className={`rounded-md px-2.5 py-1 text-[11px] font-medium border ${
+                className={`rounded-md px-2.5 py-1 text-[11px] font-semibold border ${
                   idx === 0
-                    ? 'bg-teal-600 text-white border-teal-600'
+                    ? 'bg-[#0D9488] text-white border-[#0D9488]'
                     : idx === route.namedPath.length - 1
-                    ? 'bg-[#0B192C] text-white border-[#0B192C]'
-                    : 'bg-white text-slate-800 border-slate-300'
+                    ? 'bg-[#F0FDFA] text-[#0D9488] border-[#0D9488]'
+                    : 'bg-white text-[#172B4D] border-[#E2E8F0]'
                 }`}
                 title={node.fullName}
               >

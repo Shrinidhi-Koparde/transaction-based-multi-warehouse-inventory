@@ -112,8 +112,8 @@ export default function Monitoring() {
                 <Card key={eng.code}>
                   <CardBody className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B192C]">
-                        <Cpu className="h-4 w-4 text-teal-600" />
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#172B4D]">
+                        <Cpu className="h-4 w-4 text-[#0D9488]" />
                         {eng.code}
                       </span>
                       <Badge variant={meta.variant} dot>{meta.label}</Badge>

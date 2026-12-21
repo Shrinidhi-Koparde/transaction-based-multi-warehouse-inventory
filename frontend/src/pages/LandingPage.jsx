@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -41,8 +41,6 @@ const ENGINES = [
     description:
       'Monitors stock coverage continuously to identify shortages and classify SKU risk before stockouts impact fulfillment.',
     icon: ShieldAlert,
-    accent: 'text-rose-600 bg-rose-50 border-rose-200',
-    badge: 'bg-rose-50 text-rose-700 border-rose-200',
     items: [
       'Inventory monitoring',
       'DOI calculation',
@@ -57,8 +55,6 @@ const ENGINES = [
     description:
       'Filters eligible donor facilities, ranks them using transparent weighted scoring, and computes optimal redistribution routes.',
     icon: Route,
-    accent: 'text-teal-700 bg-teal-50 border-teal-200',
-    badge: 'bg-teal-50 text-teal-700 border-teal-200',
     items: [
       'Eligible source filtering',
       'Weighted warehouse ranking',
@@ -72,8 +68,6 @@ const ENGINES = [
     description:
       'Enforces transaction-safe stock locks, concurrency protection, and verified balance reconciliation in PostgreSQL.',
     icon: Lock,
-    accent: 'text-emerald-700 bg-emerald-50 border-emerald-200',
-    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     items: [
       'Stock reservation',
       'Transaction validation',
@@ -88,8 +82,6 @@ const ENGINES = [
     description:
       'Coordinates approvals, logistics execution, live status visibility, alerts, and discrepancy exception handling.',
     icon: Activity,
-    accent: 'text-sky-700 bg-sky-50 border-sky-200',
-    badge: 'bg-sky-50 text-sky-700 border-sky-200',
     items: [
       'Approval and rejection',
       'Logistics assignment',
@@ -186,10 +178,10 @@ const CAPABILITIES = [
 ];
 
 const SCORING_FACTORS = [
-  { label: 'Demand Urgency / Availability', weight: 40, color: 'bg-teal-600' },
+  { label: 'Demand Urgency / Availability', weight: 40, color: 'bg-[#0D9488]' },
   { label: 'Road Distance Proximity', weight: 25, color: 'bg-sky-600' },
-  { label: 'Source Stock Capacity', weight: 20, color: 'bg-emerald-600' },
-  { label: 'Historical Reliability', weight: 15, color: 'bg-slate-600' },
+  { label: 'Source Stock Capacity', weight: 20, color: 'bg-[#16A34A]' },
+  { label: 'Historical Reliability', weight: 15, color: 'bg-[#64748B]' },
 ];
 
 const TECH_STACK = [
@@ -206,39 +198,53 @@ const TECH_STACK = [
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const consolePath = isAuthenticated ? '/dashboard' : '/login';
   const navLinks = [
+    { label: 'Overview', href: '#overview' },
     { label: 'Engines', href: '#engines' },
+    { label: 'How It Works', href: '#how-it-works' },
     { label: 'Lifecycle', href: '#lifecycle' },
     { label: 'Reliability', href: '#reliability' },
   ];
 
   return (
-    <div className="min-h-screen bg-[#081221] text-slate-900 overflow-x-clip flex flex-col">
-      {/* Sticky Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#081221]/92 backdrop-blur-lg">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#172B4D] overflow-x-clip flex flex-col">
+      {/* Sticky Light Navigation Bar */}
+      <header
+        className={`sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md transition-shadow duration-200 ${
+          scrolled ? 'shadow-[0_4px_16px_-8px_rgba(23,43,77,0.12)]' : ''
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="h-9 w-9 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center">
-              <Layers className="h-5 w-5 text-teal-400" />
+            <div className="h-9 w-9 rounded-xl bg-[#0D9488] flex items-center justify-center shadow-xs">
+              <Layers className="h-5 w-5 text-white" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-white tracking-tight leading-none">
+              <p className="text-sm font-bold text-[#172B4D] tracking-tight leading-none">
                 {ENV.APP_NAME}
               </p>
-              <p className="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">
+              <p className="text-[10px] text-[#64748B] uppercase tracking-wider mt-0.5 font-medium">
                 Inventory Platform
               </p>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-300">
+          <nav className="hidden lg:flex items-center gap-7 text-[13px] font-medium text-[#172B4D]">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="hover:text-teal-300 transition-colors"
+                className="hover:text-[#0D9488] transition-colors"
               >
                 {link.label}
               </a>
@@ -247,23 +253,23 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-3">
             <span
-              className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium border ${
+              className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium border ${
                 isDemoMode()
-                  ? 'border-amber-400/30 bg-amber-500/10 text-amber-200'
-                  : 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200'
+                  ? 'border-amber-200 bg-amber-50 text-amber-800'
+                  : 'border-emerald-200 bg-emerald-50 text-emerald-700'
               }`}
             >
               {isDemoMode() ? (
-                <FlaskConical className="h-3 w-3 shrink-0" />
+                <FlaskConical className="h-3 w-3 text-[#F59E0B] shrink-0" />
               ) : (
-                <Database className="h-3 w-3 shrink-0" />
+                <Database className="h-3 w-3 text-[#16A34A] shrink-0" />
               )}
               {isDemoMode() ? 'Demo Preview' : 'Live Flask API'}
             </span>
 
             <Link
               to={consolePath}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-[#081221] px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shadow-xs"
             >
               Open Console
               <ArrowRight className="h-3.5 w-3.5" />
@@ -272,7 +278,7 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={() => setMobileNavOpen((prev) => !prev)}
-              className="md:hidden rounded-lg p-2 text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer"
+              className="lg:hidden rounded-lg p-2 text-[#172B4D] hover:text-[#0D9488] hover:bg-[#F8FAFC] cursor-pointer"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileNavOpen}
             >
@@ -283,38 +289,38 @@ export default function LandingPage() {
 
         {/* Mobile navigation drawer */}
         {mobileNavOpen && (
-          <div className="md:hidden border-t border-white/10 bg-[#0B192C] px-5 py-4 space-y-3">
-            <nav className="flex flex-col space-y-2 text-sm font-medium text-slate-200">
+          <div className="lg:hidden border-t border-[#E2E8F0] bg-white px-5 py-4 space-y-3 shadow-md">
+            <nav className="flex flex-col space-y-1.5 text-sm font-medium text-[#172B4D]">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileNavOpen(false)}
-                  className="py-1.5 hover:text-teal-300 transition-colors"
+                  className="py-1.5 px-2 rounded-lg hover:bg-[#F8FAFC] hover:text-[#0D9488] transition-colors"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
-            <div className="pt-2 border-t border-white/10 flex flex-col gap-2.5">
+            <div className="pt-3 border-t border-[#E2E8F0] flex flex-col gap-2.5">
               <span
-                className={`inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium border ${
+                className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium border ${
                   isDemoMode()
-                    ? 'border-amber-400/30 bg-amber-500/10 text-amber-200'
-                    : 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200'
+                    ? 'border-amber-200 bg-amber-50 text-amber-800'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-700'
                 }`}
               >
                 {isDemoMode() ? (
-                  <FlaskConical className="h-3 w-3 shrink-0" />
+                  <FlaskConical className="h-3 w-3 text-[#F59E0B] shrink-0" />
                 ) : (
-                  <Database className="h-3 w-3 shrink-0" />
+                  <Database className="h-3 w-3 text-[#16A34A] shrink-0" />
                 )}
                 {isDemoMode() ? 'Demo Preview' : 'Live Flask API'}
               </span>
               <Link
                 to={consolePath}
                 onClick={() => setMobileNavOpen(false)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-[#081221] px-4 py-2.5 text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white px-4 py-2.5 text-sm font-semibold transition-colors"
               >
                 Open Console
                 <ArrowRight className="h-4 w-4" />
@@ -325,14 +331,9 @@ export default function LandingPage() {
       </header>
 
       <main className="flex-1">
-        {/* HERO SECTION — Dark Navy */}
-        <section className="relative bg-[#081221] text-white py-14 sm:py-20 lg:py-24 overflow-hidden">
-          <div
-            className="pointer-events-none absolute -top-24 left-1/4 h-[380px] w-[380px] rounded-full bg-teal-500/10 blur-[110px]"
-            aria-hidden="true"
-          />
-
-          <div className="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* HERO SECTION — Clean White */}
+        <section className="relative bg-[#FFFFFF] py-16 sm:py-20 lg:py-24 border-b border-[#E2E8F0] overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <motion.div
               variants={staggerContainer(0.08, 0.04)}
               initial="hidden"
@@ -340,7 +341,7 @@ export default function LandingPage() {
               className="lg:col-span-6 space-y-6"
             >
               <motion.div variants={fadeUpItem}>
-                <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/25 bg-teal-500/10 px-3.5 py-1.5 text-xs font-medium text-teal-300">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#99F6E4] bg-[#F0FDFA] px-3.5 py-1.5 text-xs font-semibold text-[#0D9488]">
                   <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   Smart Multi-Warehouse Stock Redistribution
                 </span>
@@ -348,32 +349,32 @@ export default function LandingPage() {
 
               <motion.h1
                 variants={fadeUpItem}
-                className="text-3xl sm:text-5xl lg:text-[48px] font-bold tracking-tight leading-[1.12] text-white"
+                className="text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.1] text-[#172B4D]"
               >
                 Intelligent Inventory.{' '}
-                <span className="text-teal-400">Smarter Redistribution.</span>
+                <span className="text-[#0D9488]">Smarter Redistribution.</span>
               </motion.h1>
 
               <motion.p
                 variants={fadeUpItem}
-                className="text-sm sm:text-base lg:text-[17px] text-slate-300 leading-relaxed max-w-xl"
+                className="text-base sm:text-[17px] text-[#64748B] leading-relaxed max-w-xl"
               >
                 Connect warehouses, identify inventory risks, optimize stock transfers, and
                 streamline operations through intelligent, transaction-safe multi-warehouse
                 inventory management.
               </motion.p>
 
-              <motion.div variants={fadeUpItem} className="flex flex-wrap items-center gap-3 pt-1">
+              <motion.div variants={fadeUpItem} className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   to="/dashboard"
-                  className="inline-flex items-center gap-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-[#081221] px-6 py-3 text-sm font-semibold transition-colors shadow-[0_8px_24px_-8px_rgba(20,184,166,0.5)]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white px-6 py-3 text-sm font-semibold transition-colors shadow-[0_6px_16px_-6px_rgba(13,148,136,0.45)]"
                 >
                   Launch Dashboard
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="#engines"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white px-5 py-3 text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white hover:border-[#0D9488] hover:text-[#0D9488] text-[#172B4D] px-5 py-3 text-sm font-semibold transition-colors shadow-[0_1px_2px_rgba(23,43,77,0.04)]"
                 >
                   Explore E1–E4 Engines
                 </a>
@@ -381,19 +382,19 @@ export default function LandingPage() {
 
               <motion.div
                 variants={fadeUpItem}
-                className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg"
+                className="grid grid-cols-3 gap-5 pt-7 border-t border-[#E2E8F0] max-w-lg"
               >
                 <div>
-                  <p className="text-base sm:text-lg font-bold text-white tabular-nums">4 Engines</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Modular E1–E4 Core</p>
+                  <p className="text-base sm:text-lg font-bold text-[#172B4D] tabular-nums">4 Engines</p>
+                  <p className="text-[11px] text-[#64748B] mt-0.5">Modular E1–E4 Core</p>
                 </div>
                 <div>
-                  <p className="text-base sm:text-lg font-bold text-teal-300 tabular-nums">40/25/20/15</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Source Ranking Weights</p>
+                  <p className="text-base sm:text-lg font-bold text-[#0D9488] tabular-nums">40/25/20/15</p>
+                  <p className="text-[11px] text-[#64748B] mt-0.5">Source Ranking Weights</p>
                 </div>
                 <div>
-                  <p className="text-base sm:text-lg font-bold text-emerald-300 tabular-nums">ACID Safe</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">PostgreSQL Ledger</p>
+                  <p className="text-base sm:text-lg font-bold text-[#16A34A] tabular-nums">ACID Safe</p>
+                  <p className="text-[11px] text-[#64748B] mt-0.5">PostgreSQL Ledger</p>
                 </div>
               </motion.div>
             </motion.div>
@@ -404,8 +405,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 1: PLATFORM OVERVIEW — White */}
-        <section id="overview" className="bg-white py-16 sm:py-20 border-b border-slate-200/80">
+        {/* SECTION 1: PLATFORM OVERVIEW — Secondary Light Grey */}
+        <section id="overview" className="bg-[#F8FAFC] py-16 sm:py-22 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
             <motion.div
               variants={scrollReveal}
@@ -415,14 +416,14 @@ export default function LandingPage() {
               className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end"
             >
               <div className="lg:col-span-7">
-                <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                   Platform Overview
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-2">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172B4D] mt-2">
                   Built to balance stock across fast-moving fulfillment networks
                 </h2>
               </div>
-              <p className="lg:col-span-5 text-sm text-slate-600 leading-relaxed">
+              <p className="lg:col-span-5 text-sm text-[#64748B] leading-relaxed">
                 In quick-commerce operations, one warehouse can face a stockout while another holds
                 excess reserve inventory. InStock turns shortage detection, source selection, and
                 stock transfer execution into one governed workflow.
@@ -439,13 +440,13 @@ export default function LandingPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.45, delay: idx * 0.06, ease: HERO_EASE }}
-                    className="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-6 space-y-3 hover:border-teal-300 transition-colors"
+                    className="rounded-2xl border border-[#E2E8F0] bg-white p-6 space-y-3 shadow-[0_1px_3px_rgba(23,43,77,0.04)] hover:border-[#0D9488] hover:shadow-[0_10px_24px_-16px_rgba(13,148,136,0.28)] transition-all"
                   >
-                    <div className="h-10 w-10 rounded-xl bg-teal-600 text-white flex items-center justify-center">
+                    <div className="h-10 w-10 rounded-xl bg-[#F0FDFA] border border-[#99F6E4]/80 text-[#0D9488] flex items-center justify-center">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="text-base font-semibold text-slate-900">{pillar.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{pillar.description}</p>
+                    <h3 className="text-base font-semibold text-[#172B4D]">{pillar.title}</h3>
+                    <p className="text-sm text-[#64748B] leading-relaxed">{pillar.description}</p>
                   </motion.div>
                 );
               })}
@@ -453,8 +454,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 2: FOUR-ENGINE ARCHITECTURE — Soft Slate */}
-        <section id="engines" className="bg-[#F4F6F9] py-16 sm:py-20 border-b border-slate-200/80">
+        {/* SECTION 2: FOUR-ENGINE ARCHITECTURE — White */}
+        <section id="engines" className="bg-[#FFFFFF] py-16 sm:py-22 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
             <motion.div
               variants={scrollReveal}
@@ -463,13 +464,13 @@ export default function LandingPage() {
               viewport={{ once: true, amount: 'some' }}
               className="max-w-2xl"
             >
-              <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 Four-Engine Architecture
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-2">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172B4D] mt-2">
                 Specialized engines for every stage of redistribution
               </h2>
-              <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+              <p className="text-sm text-[#64748B] mt-3 leading-relaxed">
                 Each module owns a single operational boundary — separating risk analysis, route
                 optimization, database transactions, and workflow coordination cleanly.
               </p>
@@ -486,32 +487,28 @@ export default function LandingPage() {
                     viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.45, delay: idx * 0.06, ease: HERO_EASE }}
                     whileHover={{ y: -3 }}
-                    className="h-full rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_24px_-12px_rgba(15,23,42,0.12)] hover:border-teal-300 transition-all flex flex-col"
+                    className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_3px_rgba(23,43,77,0.04)] hover:shadow-[0_12px_28px_-14px_rgba(13,148,136,0.22)] hover:border-[#0D9488] transition-all flex flex-col"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div
-                        className={`h-10 w-10 rounded-xl border flex items-center justify-center shrink-0 ${engine.accent}`}
-                      >
+                      <div className="h-10 w-10 rounded-xl border border-[#99F6E4]/80 bg-[#F0FDFA] text-[#0D9488] flex items-center justify-center shrink-0">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span
-                        className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded-full border ${engine.badge}`}
-                      >
+                      <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full border border-[#99F6E4] bg-[#F0FDFA] text-[#0D9488]">
                         {engine.code}
                       </span>
                     </div>
 
-                    <h3 className="text-[15px] font-semibold text-slate-900 mt-4 leading-snug">
+                    <h3 className="text-[15px] font-semibold text-[#172B4D] mt-4 leading-snug">
                       {engine.title}
                     </h3>
-                    <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                    <p className="text-xs text-[#64748B] mt-2 leading-relaxed">
                       {engine.description}
                     </p>
 
-                    <ul className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-700 flex-1">
+                    <ul className="mt-4 pt-4 border-t border-[#E2E8F0]/80 space-y-2 text-xs text-[#172B4D] flex-1">
                       {engine.items.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <Check className="h-3.5 w-3.5 text-teal-600 shrink-0 mt-0.5" />
+                          <Check className="h-3.5 w-3.5 text-[#0D9488] shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -523,8 +520,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 3: HOW INSTOCK WORKS — White */}
-        <section id="how-it-works" className="bg-white py-16 sm:py-20 border-b border-slate-200/80">
+        {/* SECTION 3: HOW INSTOCK WORKS — Secondary Light Grey */}
+        <section id="how-it-works" className="bg-[#F8FAFC] py-16 sm:py-22 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
             <motion.div
               variants={scrollReveal}
@@ -533,13 +530,13 @@ export default function LandingPage() {
               viewport={{ once: true, amount: 'some' }}
               className="text-center max-w-2xl mx-auto"
             >
-              <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 How InStock Works
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-2">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172B4D] mt-2">
                 From shortage alert to reconciled stock in four phases
               </h2>
-              <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+              <p className="text-sm text-[#64748B] mt-3 leading-relaxed">
                 Every redistribution follows a deterministic, auditable path with zero manual
                 guesswork or over-allocation risk.
               </p>
@@ -555,18 +552,18 @@ export default function LandingPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.45, delay: idx * 0.06, ease: HERO_EASE }}
-                    className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-6 flex flex-col gap-3"
+                    className="rounded-2xl border border-[#E2E8F0] bg-white p-6 flex flex-col gap-3 shadow-[0_1px_3px_rgba(23,43,77,0.04)] hover:border-[#14B8A6] transition-colors"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-2xl font-bold text-teal-600/80">
+                      <span className="font-mono text-2xl font-bold text-[#0D9488]">
                         {item.step}
                       </span>
-                      <div className="h-9 w-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700">
+                      <div className="h-9 w-9 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0D9488]">
                         <Icon className="h-4 w-4" />
                       </div>
                     </div>
-                    <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
+                    <h3 className="text-sm font-semibold text-[#172B4D]">{item.title}</h3>
+                    <p className="text-xs text-[#64748B] leading-relaxed">{item.description}</p>
                   </motion.div>
                 );
               })}
@@ -574,8 +571,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 4: WAREHOUSE REDISTRIBUTION LIFECYCLE — Dark Navy */}
-        <section id="lifecycle" className="bg-[#0B192C] text-white py-16 sm:py-20">
+        {/* SECTION 4: WAREHOUSE REDISTRIBUTION LIFECYCLE — White */}
+        <section id="lifecycle" className="bg-[#FFFFFF] py-16 sm:py-22 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
             <motion.div
               variants={scrollReveal}
@@ -584,13 +581,13 @@ export default function LandingPage() {
               viewport={{ once: true, amount: 'some' }}
               className="text-center max-w-2xl mx-auto"
             >
-              <p className="text-xs font-semibold uppercase tracking-widest text-teal-400">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 Warehouse Redistribution Lifecycle
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-2 text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-2 text-[#172B4D]">
                 Ten governed milestones from monitoring to ledger update
               </h2>
-              <p className="text-sm text-slate-300 mt-3 leading-relaxed">
+              <p className="text-sm text-[#64748B] mt-3 leading-relaxed">
                 Invalid state transitions are blocked by both the frontend state machine and
                 authoritative PostgreSQL stored functions.
               </p>
@@ -600,8 +597,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 5: INVENTORY INTELLIGENCE & RELIABILITY — White */}
-        <section id="reliability" className="bg-white py-16 sm:py-20 border-b border-slate-200/80">
+        {/* SECTION 5: INVENTORY INTELLIGENCE & RELIABILITY — Secondary Light Grey */}
+        <section id="reliability" className="bg-[#F8FAFC] py-16 sm:py-22 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-start">
             <motion.div
               variants={scrollReveal}
@@ -610,42 +607,42 @@ export default function LandingPage() {
               viewport={{ once: true, amount: 'some' }}
               className="lg:col-span-6 space-y-5"
             >
-              <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 Inventory Intelligence &amp; Reliability
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172B4D]">
                 Engineered for operational accuracy and concurrent safety
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-[#64748B] leading-relaxed">
                 The frontend never fabricates reservation successes or modifies stock balances
                 directly. All authoritative inventory locks, role permissions, and audit entries
                 are enforced server-side by Flask and PostgreSQL.
               </p>
 
-              <ul className="space-y-3 pt-1 text-sm text-slate-700">
+              <ul className="space-y-3 pt-1 text-sm text-[#172B4D]">
                 <li className="flex items-start gap-2.5">
-                  <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <ShieldCheck className="h-5 w-5 text-[#16A34A] shrink-0 mt-0.5" />
                   <span>Row-level locking protects concurrent allocation requests from over-reservation.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <ShieldCheck className="h-5 w-5 text-[#16A34A] shrink-0 mt-0.5" />
                   <span>Idempotency keys prevent duplicate stock movements on network retries.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <ShieldCheck className="h-5 w-5 text-[#16A34A] shrink-0 mt-0.5" />
                   <span>JWT token revocation persists across sessions via the backend blocklist table.</span>
                 </li>
               </ul>
 
               <div className="pt-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-2.5">
                   Technical Stack
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {TECH_STACK.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700"
+                      className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-medium text-[#172B4D] shadow-[0_1px_2px_rgba(23,43,77,0.03)]"
                     >
                       {tech}
                     </span>
@@ -660,18 +657,18 @@ export default function LandingPage() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 'some' }}
-              className="lg:col-span-6 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-7 space-y-5"
+              className="lg:col-span-6 rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 space-y-5 shadow-[0_1px_3px_rgba(23,43,77,0.04)]"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-semibold text-slate-900">
+                  <h3 className="text-base font-semibold text-[#172B4D]">
                     E2 Weighted Source Scoring Model
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-[#64748B] mt-0.5">
                     Kept strictly separate from Dijkstra shortest-path route calculation
                   </p>
                 </div>
-                <span className="font-mono text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                <span className="font-mono text-xs font-bold text-[#0D9488] bg-[#F0FDFA] border border-[#99F6E4] px-2.5 py-0.5 rounded-full">
                   Σ = 100%
                 </span>
               </div>
@@ -680,12 +677,12 @@ export default function LandingPage() {
                 {SCORING_FACTORS.map((factor) => (
                   <div key={factor.label} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-slate-700">{factor.label}</span>
-                      <span className="font-semibold text-slate-900 tabular-nums">
+                      <span className="font-medium text-[#172B4D]">{factor.label}</span>
+                      <span className="font-bold text-[#172B4D] tabular-nums">
                         {factor.weight}%
                       </span>
                     </div>
-                    <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden">
+                    <div className="h-2.5 rounded-full bg-[#F1F5F9] overflow-hidden border border-[#E2E8F0]/60">
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: `${factor.weight}%` }}
@@ -698,22 +695,22 @@ export default function LandingPage() {
                 ))}
               </div>
 
-              <div className="pt-4 border-t border-slate-200/80 grid grid-cols-2 gap-4 text-xs">
-                <div className="rounded-xl bg-white border border-slate-200 p-3.5">
-                  <p className="text-slate-500 text-[11px]">Data Authority</p>
-                  <p className="font-semibold text-slate-900 mt-0.5">PostgreSQL + Flask API</p>
+              <div className="pt-4 border-t border-[#E2E8F0] grid grid-cols-2 gap-4 text-xs">
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+                  <p className="text-[#64748B] text-[11px]">Data Authority</p>
+                  <p className="font-semibold text-[#172B4D] mt-0.5">PostgreSQL + Flask API</p>
                 </div>
-                <div className="rounded-xl bg-white border border-slate-200 p-3.5">
-                  <p className="text-slate-500 text-[11px]">Preview Support</p>
-                  <p className="font-semibold text-slate-900 mt-0.5">Isolated Demo Mode</p>
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+                  <p className="text-[#64748B] text-[11px]">Preview Support</p>
+                  <p className="font-semibold text-[#172B4D] mt-0.5">Isolated Demo Mode</p>
                 </div>
               </div>
             </motion.div>
           </div>
         </section>
 
-        {/* SECTION 6: KEY PLATFORM CAPABILITIES — Soft Slate */}
-        <section id="capabilities" className="bg-[#F4F6F9] py-16 sm:py-20">
+        {/* SECTION 6: KEY PLATFORM CAPABILITIES — White */}
+        <section id="capabilities" className="bg-[#FFFFFF] py-16 sm:py-22 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
             <motion.div
               variants={scrollReveal}
@@ -722,10 +719,10 @@ export default function LandingPage() {
               viewport={{ once: true, amount: 'some' }}
               className="max-w-2xl"
             >
-              <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                 Key Platform Capabilities
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-2">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172B4D] mt-2">
                 Everything operations teams need in one console
               </h2>
             </motion.div>
@@ -740,13 +737,13 @@ export default function LandingPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.4, delay: idx * 0.05, ease: HERO_EASE }}
-                    className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-teal-300 transition-colors space-y-3"
+                    className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_3px_rgba(23,43,77,0.04)] hover:border-[#0D9488] hover:shadow-[0_10px_24px_-16px_rgba(13,148,136,0.22)] transition-all space-y-3"
                   >
-                    <div className="h-9 w-9 rounded-xl bg-teal-50 border border-teal-100 text-teal-700 flex items-center justify-center">
+                    <div className="h-9 w-9 rounded-xl bg-[#F0FDFA] border border-[#99F6E4]/80 text-[#0D9488] flex items-center justify-center">
                       <Icon className="h-4.5 w-4.5" />
                     </div>
-                    <h3 className="text-sm font-semibold text-slate-900">{cap.title}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{cap.description}</p>
+                    <h3 className="text-sm font-semibold text-[#172B4D]">{cap.title}</h3>
+                    <p className="text-xs text-[#64748B] leading-relaxed">{cap.description}</p>
                   </motion.div>
                 );
               })}
@@ -754,24 +751,28 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SECTION 7: CALL TO ACTION — Deep Navy */}
-        <section className="bg-[#0B192C] text-white py-16 sm:py-20 border-t border-white/10">
+        {/* SECTION 7: FINAL CALL TO ACTION — Light Clean Card */}
+        <section className="bg-[#F8FAFC] py-16 sm:py-20">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
             <motion.div
               variants={scrollReveal}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 'some' }}
-              className="rounded-2xl border border-teal-400/20 bg-[#112240]/90 p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+              className="rounded-2xl border border-[#E2E8F0] bg-white p-8 sm:p-11 shadow-[0_8px_30px_-18px_rgba(23,43,77,0.12)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden"
             >
+              <div
+                className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#14B8A6] to-sky-500"
+                aria-hidden="true"
+              />
               <div className="space-y-2.5 max-w-xl">
-                <p className="text-xs font-semibold uppercase tracking-widest text-teal-400">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
                   Ready to Operate
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172B4D]">
                   Open the InStock operations console
                 </h2>
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm text-[#64748B] leading-relaxed">
                   Monitor stock risk, run source selection, approve transfers, and track shipments
                   across your multi-warehouse network.
                 </p>
@@ -779,14 +780,14 @@ export default function LandingPage() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   to="/dashboard"
-                  className="inline-flex items-center gap-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-[#081221] px-6 py-3 text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white px-6 py-3 text-sm font-semibold transition-colors whitespace-nowrap shadow-[0_6px_16px_-6px_rgba(13,148,136,0.45)]"
                 >
                   Launch Dashboard
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white px-5 py-3 text-sm font-medium transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white hover:border-[#0D9488] hover:text-[#0D9488] text-[#172B4D] px-5 py-3 text-sm font-semibold transition-colors whitespace-nowrap"
                 >
                   Sign In
                 </Link>
@@ -796,7 +797,7 @@ export default function LandingPage() {
         </section>
       </main>
 
-      {/* Complete 5-Column Production Footer */}
+      {/* Complete 5-Column Light Footer */}
       <SiteFooter />
     </div>
   );

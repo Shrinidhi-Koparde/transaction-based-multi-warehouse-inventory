@@ -54,18 +54,18 @@ export function Header({ onOpenMobileMenu }) {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 sm:px-6 flex items-center justify-between gap-4 shadow-[0_1px_3px_rgba(23,43,77,0.04)]">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          className="lg:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100 cursor-pointer"
+          className="lg:hidden rounded-lg p-2 text-[#64748B] hover:text-[#172B4D] hover:bg-[#F8FAFC] cursor-pointer"
           aria-label="Open navigation menu"
         >
           <Menu className="h-5 w-5" />
         </button>
         <div className="min-w-0">
-          <p className="text-sm sm:text-base font-semibold text-slate-900 truncate tracking-tight">
+          <p className="text-sm sm:text-base font-bold text-[#172B4D] truncate tracking-tight">
             {pageTitle}
           </p>
         </div>
@@ -80,7 +80,7 @@ export function Header({ onOpenMobileMenu }) {
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
             placeholder="Search SKU, WH-ID, TRF-ID..."
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-8.5 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20 transition-colors"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] pl-8.5 pr-3 py-1.5 text-xs text-[#172B4D] placeholder:text-[#64748B] focus:bg-white focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/20 transition-colors"
           />
         </form>
 
@@ -100,14 +100,14 @@ export function Header({ onOpenMobileMenu }) {
             className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-slate-100 transition-colors cursor-pointer"
             aria-expanded={menuOpen}
           >
-            <div className="h-8 w-8 rounded-full bg-[#0B192C] text-teal-300 text-xs font-semibold flex items-center justify-center shrink-0">
+            <div className="h-8 w-8 rounded-full bg-[#F0FDFA] border border-[#99F6E4] text-[#0D9488] text-xs font-bold flex items-center justify-center shrink-0">
               {initials}
             </div>
             <div className="hidden sm:block text-left min-w-0">
-              <p className="text-xs font-semibold text-slate-900 truncate max-w-[130px]">
+              <p className="text-xs font-semibold text-[#172B4D] truncate max-w-[130px]">
                 {user?.name || 'User'}
               </p>
-              <p className="text-[11px] text-slate-500 truncate max-w-[130px]">
+              <p className="text-[11px] text-[#64748B] truncate max-w-[130px]">
                 {roleInfo.shortLabel || roleInfo.label}
               </p>
             </div>

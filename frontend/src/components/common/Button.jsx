@@ -2,15 +2,15 @@ import { Loader2 } from 'lucide-react';
 
 const VARIANTS = {
   primary:
-    'bg-teal-600 text-white hover:bg-teal-700 focus-visible:ring-teal-500 border border-transparent shadow-xs',
+    'bg-[#0D9488] text-white hover:bg-[#0F766E] focus-visible:ring-[#14B8A6] border border-transparent shadow-xs',
   navy:
-    'bg-[#0B192C] text-white hover:bg-[#112240] focus-visible:ring-slate-500 border border-transparent shadow-xs',
+    'bg-[#F0FDFA] text-[#0D9488] hover:bg-[#CCFBF1] focus-visible:ring-[#14B8A6] border border-[#99F6E4] shadow-xs',
   secondary:
-    'bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 focus-visible:ring-teal-500 shadow-xs',
+    'bg-white text-[#172B4D] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-slate-300 focus-visible:ring-[#14B8A6] shadow-xs',
   danger:
-    'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500 border border-transparent shadow-xs',
+    'bg-[#DC2626] text-white hover:bg-red-700 focus-visible:ring-red-500 border border-transparent shadow-xs',
   ghost:
-    'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent focus-visible:ring-slate-400',
+    'bg-transparent text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#172B4D] border border-transparent focus-visible:ring-slate-400',
 };
 
 const SIZES = {

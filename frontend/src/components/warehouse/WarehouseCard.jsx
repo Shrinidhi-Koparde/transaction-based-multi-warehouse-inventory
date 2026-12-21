@@ -5,16 +5,16 @@ import { formatNumber, getTierShortLabel } from '../../utils/formatters';
 import { UtilizationBar } from './UtilizationBar';
 
 const TIER_STYLES = {
-  3: 'bg-[#0B192C] text-teal-300',
-  2: 'bg-teal-50 text-teal-700',
-  1: 'bg-slate-100 text-slate-700',
+  3: 'bg-[#F0FDFA] text-[#0D9488] border border-[#99F6E4]',
+  2: 'bg-sky-50 text-sky-700 border border-sky-200',
+  1: 'bg-[#F8FAFC] text-[#172B4D] border border-[#E2E8F0]',
 };
 
 export function WarehouseCard({ warehouse }) {
   return (
     <Link
       to={`/warehouses/${warehouse.id}`}
-      className="group bg-white rounded-xl border border-slate-200/90 p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-teal-300 hover:shadow-md transition-all flex flex-col justify-between gap-4"
+      className="group bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-[0_1px_3px_rgba(23,43,77,0.04)] hover:border-[#0D9488] hover:shadow-[0_10px_24px_-14px_rgba(13,148,136,0.2)] transition-all flex flex-col justify-between gap-4"
     >
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-3">
@@ -30,7 +30,7 @@ export function WarehouseCard({ warehouse }) {
               <p className="text-[11px] font-mono text-slate-500">
                 {warehouse.id} · {getTierShortLabel(warehouse.tier)}
               </p>
-              <h3 className="text-sm font-semibold text-slate-900 group-hover:text-teal-700 transition-colors leading-snug mt-0.5">
+              <h3 className="text-sm font-semibold text-[#172B4D] group-hover:text-[#0D9488] transition-colors leading-snug mt-0.5">
                 {warehouse.name}
               </h3>
             </div>

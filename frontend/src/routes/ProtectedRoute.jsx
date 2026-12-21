@@ -10,7 +10,7 @@ export function ProtectedRoute({ permission, children }) {
 
   if (initializing) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F6F9]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
         <LoadingState label="Restoring operator session..." />
       </div>
     );

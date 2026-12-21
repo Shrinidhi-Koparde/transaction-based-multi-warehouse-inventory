@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import {
   Activity,
   AlertTriangle,
-  ArrowDown,
   ArrowRight,
   CheckCircle2,
   ClipboardCheck,
@@ -81,7 +80,7 @@ const STEPS = [
 export function LifecycleTimeline() {
   return (
     <div className="relative">
-      {/* Desktop / Tablet clean 2×5 grid timeline (zero cramped overflow) */}
+      {/* Desktop / Tablet clean 2×5 grid timeline */}
       <ol className="hidden md:grid md:grid-cols-2 lg:grid-cols-5 gap-4">
         {STEPS.map((item, idx) => {
           const Icon = item.icon;
@@ -96,20 +95,20 @@ export function LifecycleTimeline() {
               transition={{ duration: 0.4, delay: idx * 0.04, ease: HERO_EASE }}
               className="relative group"
             >
-              <div className="h-full rounded-2xl border border-white/10 bg-[#112240]/70 hover:bg-[#112240] hover:border-teal-400/35 p-4 transition-colors flex flex-col gap-2.5">
+              <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#0D9488] shadow-[0_1px_3px_rgba(23,43,77,0.04)] hover:shadow-[0_10px_24px_-14px_rgba(13,148,136,0.22)] p-4.5 transition-all flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <div className="h-9 w-9 rounded-xl bg-teal-500/15 border border-teal-400/25 flex items-center justify-center text-teal-300 group-hover:bg-teal-500/25 transition-colors">
+                  <div className="h-9 w-9 rounded-xl bg-[#F0FDFA] border border-[#99F6E4]/80 flex items-center justify-center text-[#0D9488] group-hover:bg-[#0D9488] group-hover:text-white group-hover:border-[#0D9488] transition-colors">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <span className="font-mono text-[11px] font-semibold text-teal-400/80">
+                  <span className="font-mono text-[11px] font-bold text-[#0D9488] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 rounded-full">
                     {item.step}
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-[13px] font-semibold text-white leading-snug">
+                  <h3 className="text-[13px] font-semibold text-[#172B4D] leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-[11px] text-slate-300/85 mt-1 leading-relaxed">
+                  <p className="text-[11px] text-[#64748B] mt-1 leading-relaxed">
                     {item.hint}
                   </p>
                 </div>
@@ -118,7 +117,7 @@ export function LifecycleTimeline() {
               {/* Subtle horizontal connector on large screens */}
               {!isLastInRow && !isLast && (
                 <ArrowRight
-                  className="hidden lg:block h-4 w-4 text-teal-400/50 absolute -right-3 top-1/2 -translate-y-1/2 z-10 pointer-events-none"
+                  className="hidden lg:block h-4 w-4 text-[#14B8A6]/70 absolute -right-3 top-1/2 -translate-y-1/2 z-10 pointer-events-none"
                   aria-hidden="true"
                 />
               )}
@@ -128,10 +127,9 @@ export function LifecycleTimeline() {
       </ol>
 
       {/* Mobile vertical timeline */}
-      <ol className="md:hidden relative space-y-3 pl-5 before:content-[''] before:absolute before:left-[18px] before:top-4 before:bottom-4 before:w-px before:bg-teal-500/30">
+      <ol className="md:hidden relative space-y-3 pl-5 before:content-[''] before:absolute before:left-[18px] before:top-4 before:bottom-4 before:w-px before:bg-[#14B8A6]/35">
         {STEPS.map((item, idx) => {
           const Icon = item.icon;
-          const isLast = idx === STEPS.length - 1;
           return (
             <motion.li
               key={item.step}
@@ -141,24 +139,21 @@ export function LifecycleTimeline() {
               transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.25) }}
               className="relative pl-6"
             >
-              <span className="absolute -left-[9px] top-4 h-4 w-4 rounded-full bg-[#0B192C] border-2 border-teal-400 flex items-center justify-center" />
-              <div className="rounded-xl border border-white/10 bg-[#112240]/80 p-3.5 flex items-start gap-3">
-                <div className="h-8 w-8 rounded-lg bg-teal-500/15 border border-teal-400/25 flex items-center justify-center text-teal-300 shrink-0">
+              <span className="absolute -left-[9px] top-4 h-4 w-4 rounded-full bg-white border-2 border-[#0D9488] shadow-xs" />
+              <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-[0_1px_2px_rgba(23,43,77,0.04)] flex items-start gap-3">
+                <div className="h-8 w-8 rounded-lg bg-[#F0FDFA] border border-[#99F6E4]/80 flex items-center justify-center text-[#0D9488] shrink-0">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-semibold text-teal-400">
+                    <span className="font-mono text-[10px] font-bold text-[#0D9488]">
                       {item.step}
                     </span>
-                    <h3 className="text-xs font-semibold text-white">{item.title}</h3>
+                    <h3 className="text-xs font-semibold text-[#172B4D]">{item.title}</h3>
                   </div>
-                  <p className="text-[11px] text-slate-300/85 mt-0.5 leading-snug">{item.hint}</p>
+                  <p className="text-[11px] text-[#64748B] mt-0.5 leading-snug">{item.hint}</p>
                 </div>
               </div>
-              {!isLast && (
-                <ArrowDown className="h-3 w-3 text-teal-400/40 mx-auto my-1 hidden" aria-hidden="true" />
-              )}
             </motion.li>
           );
         })}

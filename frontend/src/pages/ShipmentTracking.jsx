@@ -417,12 +417,12 @@ function DemoShipmentsView({ user, can, addToast }) {
         description="Track reserved, dispatched, and in-transit transfers with delivery confirmation and partial receipt capture."
         actions={
           <>
-            <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs">
+            <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setTab('active')}
                 className={`px-3 py-1.5 rounded-md font-medium cursor-pointer transition-colors ${
-                  tab === 'active' ? 'bg-[#0B192C] text-white' : 'text-slate-600 hover:text-slate-900'
+                  tab === 'active' ? 'bg-[#0D9488] text-white shadow-xs' : 'text-[#64748B] hover:text-[#172B4D]'
                 }`}
               >
                 Active ({activeShipments.length})
@@ -431,7 +431,7 @@ function DemoShipmentsView({ user, can, addToast }) {
                 type="button"
                 onClick={() => setTab('completed')}
                 className={`px-3 py-1.5 rounded-md font-medium cursor-pointer transition-colors ${
-                  tab === 'completed' ? 'bg-[#0B192C] text-white' : 'text-slate-600 hover:text-slate-900'
+                  tab === 'completed' ? 'bg-[#0D9488] text-white shadow-xs' : 'text-[#64748B] hover:text-[#172B4D]'
                 }`}
               >
                 Received / Partial ({completedShipments.length})

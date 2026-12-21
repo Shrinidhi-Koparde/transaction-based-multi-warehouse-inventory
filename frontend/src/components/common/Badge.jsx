@@ -1,21 +1,21 @@
 const VARIANTS = {
-  success: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
-  warning: 'bg-amber-50 text-amber-800 ring-amber-200/80',
-  danger: 'bg-rose-50 text-rose-700 ring-rose-200/80',
-  info: 'bg-sky-50 text-sky-700 ring-sky-200/80',
-  teal: 'bg-teal-50 text-teal-700 ring-teal-200/80',
-  navy: 'bg-slate-800 text-white ring-slate-700',
-  neutral: 'bg-slate-100 text-slate-700 ring-slate-200/80',
+  success: 'bg-emerald-50 text-[#15803D] ring-emerald-200',
+  warning: 'bg-amber-50 text-amber-800 ring-amber-200',
+  danger: 'bg-rose-50 text-[#DC2626] ring-rose-200',
+  info: 'bg-sky-50 text-sky-700 ring-sky-200',
+  teal: 'bg-[#F0FDFA] text-[#0D9488] ring-[#99F6E4]',
+  navy: 'bg-[#F1F5F9] text-[#172B4D] ring-[#E2E8F0]',
+  neutral: 'bg-[#F8FAFC] text-[#64748B] ring-[#E2E8F0]',
 };
 
 const DOT_COLORS = {
-  success: 'bg-emerald-500',
-  warning: 'bg-amber-500',
-  danger: 'bg-rose-500',
+  success: 'bg-[#16A34A]',
+  warning: 'bg-[#F59E0B]',
+  danger: 'bg-[#DC2626]',
   info: 'bg-sky-500',
-  teal: 'bg-teal-500',
-  navy: 'bg-teal-400',
-  neutral: 'bg-slate-400',
+  teal: 'bg-[#0D9488]',
+  navy: 'bg-[#0D9488]',
+  neutral: 'bg-[#64748B]',
 };
 
 export function Badge({ children, variant = 'neutral', dot = false, className = '' }) {

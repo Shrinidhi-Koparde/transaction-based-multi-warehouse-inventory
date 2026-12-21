@@ -181,8 +181,8 @@ export default function Reports() {
                         <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
                         <Tooltip contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '12px' }} />
                         <Legend wrapperStyle={{ fontSize: '12px' }} />
-                        <Line type="monotone" dataKey="totalDemand" name="Total Demand" stroke="#0b192c" strokeWidth={2} dot={{ r: 3 }} />
-                        <Line type="monotone" dataKey="fulfilled" name="Fulfilled" stroke="#0d9488" strokeWidth={2} dot={{ r: 3 }} />
+                        <Line type="monotone" dataKey="totalDemand" name="Total Demand" stroke="#172B4D" strokeWidth={2} dot={{ r: 3 }} />
+                        <Line type="monotone" dataKey="fulfilled" name="Fulfilled" stroke="#0D9488" strokeWidth={2} dot={{ r: 3 }} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>

@@ -16,22 +16,22 @@ export function Drawer({ open, onClose, title, subtitle, widthClass = 'max-w-xl'
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true">
       <div
-        className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity"
+        className="fixed inset-0 bg-[#172B4D]/30 backdrop-blur-[1px] transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
       <aside
-        className={`relative z-10 flex flex-col w-full ${widthClass} bg-white shadow-2xl border-l border-slate-200 h-full animate-fade-in`}
+        className={`relative z-10 flex flex-col w-full ${widthClass} bg-white shadow-2xl border-l border-[#E2E8F0] h-full animate-fade-in`}
       >
-        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-200 bg-slate-50/70">
+        <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-[#E2E8F0] bg-[#F8FAFC]">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold text-slate-900 truncate">{title}</h2>
-            {subtitle && <p className="text-xs text-slate-500 mt-0.5 truncate">{subtitle}</p>}
+            <h2 className="text-base font-bold text-[#172B4D] truncate">{title}</h2>
+            {subtitle && <p className="text-xs text-[#64748B] mt-0.5 truncate">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors cursor-pointer"
+            className="rounded-lg p-1.5 text-[#64748B] hover:text-[#172B4D] hover:bg-[#E2E8F0]/70 transition-colors cursor-pointer"
             aria-label="Close panel"
           >
             <X className="h-4 w-4" />
@@ -39,7 +39,7 @@ export function Drawer({ open, onClose, title, subtitle, widthClass = 'max-w-xl'
         </div>
         <div className="flex-1 overflow-y-auto p-5">{children}</div>
         {footer && (
-          <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50/60 flex items-center justify-end gap-2.5">
+          <div className="px-5 py-3.5 border-t border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-end gap-2.5">
             {footer}
           </div>
         )}
